@@ -19,8 +19,13 @@ export default async function handler(req) {
   }
 
   try {
+    const upgradeSecret = process.env.FORGE_UPGRADE_SECRET;
+    if (!upgradeSecret || req.headers.get('authorization') !== `Bearer ${upgradeSecret}`) {
+      return new Response(JSON.stringify({ error: 'Verified payment or authorized server access required' }), { status: 403 });
+    }
+
     const { userId, tier } = await req.json();
-    if (!userId ||!tier) {
+    if (!userId || !tier) {
       return new Response(JSON.stringify({ error: 'Missing userId or tier' }), { status: 400 });
     }
 

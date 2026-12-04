@@ -22,8 +22,8 @@ export default async function handler(req, res) {
   if (event.event === 'subscription.payment.successful') {
     const email = event.data.customer.email.toLowerCase();
     const slug = event.data.product.slug;
-    const plan = SELAR_PRODUCTS;
-    
+    const plan = SELAR_PRODUCTS[slug];
+
     if (!plan) return res.status(200).send('Unknown product');
     
     await redis.set(`tier_email:${email}`, plan.tier, { ex: 2678400 });

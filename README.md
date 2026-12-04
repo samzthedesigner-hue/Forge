@@ -52,3 +52,8 @@ Examples
 
 Try these prompts:
 
+
+
+## Required deployment variables
+
+Configure `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN`, and `GROQ_API_KEY`. Configure `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`, and `SELAR_WEBHOOK_SECRET` for the payment webhooks. The `/api/upgrade` endpoint is disabled unless `FORGE_UPGRADE_SECRET` is configured and supplied by an authorized server; plan upgrades should otherwise come only from verified payment webhooks.

@@ -4,6 +4,7 @@
   "type": "module",
   "dependencies": {
     "@upstash/redis": "^1.34.3",
-    "openai": "^4.68.1"
+    "openai": "^4.68.1",
+    "stripe": "^17.3.1"
   }
 }
